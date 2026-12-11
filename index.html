@@ -562,6 +562,19 @@
 
   .table-wrapper { overflow-x: auto; }
 
+  .platforms-grid.notes-4 { grid-template-columns: repeat(2, 1fr); }
+
+  /* Post tables stack into labeled cards on phones so every stat is visible */
+  @media (max-width: 700px) {
+    .content-month-section thead { display: none; }
+    .content-month-section table, .content-month-section tbody { display: block; }
+    .content-month-section tbody tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid var(--card-border); }
+    .content-month-section tbody td { padding: 0; border: none; }
+    .content-month-section tbody td:first-child, .content-month-section tbody td[colspan] { grid-column: 1 / -1; }
+    .content-month-section tbody td:first-child { font-size: 15px; }
+    .content-month-section tbody td[data-label]::before { content: attr(data-label); display: block; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); font-family: var(--font-heading); margin-bottom: 2px; }
+  }
+
   table { width: 100%; border-collapse: collapse; }
 
   thead th {
@@ -646,7 +659,7 @@
   /* === RESPONSIVE === */
   @media (max-width: 1024px) {
     .metrics-row { grid-template-columns: repeat(2, 1fr); }
-    .platforms-grid { grid-template-columns: 1fr; }
+    .platforms-grid, .platforms-grid.notes-4 { grid-template-columns: 1fr; }
     .charts-grid { grid-template-columns: 1fr; }
     .ads-grid { grid-template-columns: 1fr; }
     .main { padding: 20px; }
@@ -900,39 +913,6 @@
         </div>
       </div>
 
-      <!-- Facebook -->
-      <div class="platform-card">
-        <div class="platform-header">
-          <div class="platform-name">
-            <div class="platform-dot" style="background: var(--facebook);"></div>
-            <span>Facebook</span>
-          </div>
-          <div class="platform-badge">@Biome Fit</div>
-        </div>
-        <div class="platform-stats">
-          <div>
-            <div class="platform-stat-label">Followers</div>
-            <div class="platform-stat-value">84</div>
-            <div class="platform-stat-change" style="color: var(--text-dim);">+0 Growth</div>
-          </div>
-          <div>
-            <div class="platform-stat-label">Engagement Rate</div>
-            <div class="platform-stat-value">9.1%</div>
-            <div class="platform-stat-change" style="color: var(--text-dim);">&mdash;</div>
-          </div>
-          <div>
-            <div class="platform-stat-label">Views</div>
-            <div class="platform-stat-value">59</div>
-            <div class="platform-stat-change" style="color: var(--text-dim);">MAY 2026</div>
-          </div>
-          <div>
-            <div class="platform-stat-label">Posts</div>
-            <div class="platform-stat-value">18</div>
-            <div class="platform-stat-change" style="color: var(--text-dim);">MAY 2026</div>
-          </div>
-        </div>
-      </div>
-
     </div>
 
     <div class="section-label">Views by Content Type</div>
@@ -988,16 +968,16 @@
     </div>
 
     <div class="section-label">Content Insights &mdash; November 2026</div>
-    <div class="platforms-grid">
+    <div class="platforms-grid notes-4">
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-name">
             <div class="platform-dot" style="background: var(--green);"></div>
             <span>What Worked</span>
           </div>
-          <div class="platform-badge">TOP FORMAT: CAROUSELS</div>
+        <div class="platform-badge">TOP FORMAT: CAROUSELS</div>
         </div>
-        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Community and personal posts led the month: the Nov 30 hiring carousel (135 engagements), Kayla&rsquo;s &ldquo;Babe of the Month&rdquo; spotlight (6.67% engagement rate) and the Thanksgiving gratitude post. Carousels beat every other format, and Monday was the strongest posting day.</div>
+        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Community-driven and opportunity-based content led the month, the hiring carousel (135 engagements, 5.08% rate), Kayla's "Babe of the Month" spotlight (65 engagements, 6.67% rate), and the Thanksgiving gratitude post (58 engagements, 5.59% rate) all topped the board. Carousels as a format outperformed every other type (avg. rank score ~2,387 vs. 1,501 for single images), and Mondays were the strongest posting day by a wide margin, likely tied to the single Reel and hiring post landing that day. The throughline: personal stories (member spotlights), timely/relevant asks (hiring, holiday gratitude), and multi-slide formats consistently beat generic lifestyle content.</div>
       </div>
       <div class="platform-card">
         <div class="platform-header">
@@ -1006,16 +986,25 @@
             <span>What Didn't Work</span>
           </div>
         </div>
-        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Posts without a community hook or call to action landed at the bottom: &ldquo;Glute day,&rdquo; the Black Friday deal and &ldquo;Strength training&rdquo; all stayed under 400 reach. The Black Friday post reached just 361 accounts despite being the month&rsquo;s main promotion.</div>
+        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Single-image posts without a strong community hook or CTA (the "Glute day" post, Black Friday deal, "Strength training" post) landed at the bottom of the pack, all under 3% engagement rate and under 500 reach. These leaned on generic motivational captions rather than tagging prompts, member stories, or timely context, and reach was noticeably lower across the board for this group, the Black Friday post reached just 361 accounts despite being a key promotional push.</div>
       </div>
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-name">
             <div class="platform-dot" style="background: var(--pink);"></div>
-            <span>Improvements</span>
+            <span>Possible Improvements</span>
           </div>
         </div>
-        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Move single-image slots to carousels or short video. Add direct community prompts (&ldquo;tag your gym bestie&rdquo;) to promotional posts. Test more Reels: the only one posted (First Class Free) reached 2,341 accounts.</div>
+        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Shift more of the single-image slots toward carousels or short-form video, since both outperform static images on reach and engagement this month. Add explicit community CTAs ("tag your gym bestie," "drop a 💓") to promotional posts like Black Friday, since the account's best performers all had an interactive or personal hook. Worth testing more Reels too, the only one posted (First Class Free) pulled strong reach (2,341) and engagement (42) relative to its post count, but it's a sample of one, so it's a directional signal rather than proof.</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-header">
+          <div class="platform-name">
+            <div class="platform-dot" style="background: var(--blue);"></div>
+            <span>Audience Insights</span>
+          </div>
+        </div>
+        <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">The Babez audience responds most to human-centered content: real member stories, staff/hiring news, and seasonal community moments outperform polished promotional pushes. They're engaging in a way that signals investment in the community itself, not just class openings or product drops, which tracks with the brand's "sisterhood" positioning. The Black Friday underperformance combined with the Hiring post's dominance tells me this audience responds to "who's part of our family" content more than "come buy this" content.</div>
       </div>
     </div>
 
@@ -1248,7 +1237,7 @@
     <div class="section-label">Top Performing Content</div>
 
     <!-- Month Toggle for Top Content -->
-    <div class="nav-tabs" style="margin-bottom:16px;">
+    <div class="nav-tabs" style="margin-bottom:16px;position:static;">
       <button class="nav-tab active" onclick="switchContentMonth('nov',this)">NOVEMBER</button>
       <button class="nav-tab" onclick="switchContentMonth('oct',this)">OCTOBER</button>
       <button class="nav-tab" onclick="switchContentMonth('sep',this)">SEPTEMBER</button>
@@ -1272,6 +1261,7 @@
                 <th>Platform</th>
                 <th>Type</th>
                 <th>Reach</th>
+                <th>Views</th>
                 <th>Engagement</th>
                 <th>Likes</th>
                 <th>Comments</th>
@@ -1281,13 +1271,14 @@
             </thead>
             <tbody>
               <tr style="border-bottom:2px solid var(--pink);">
-                <td colspan="9" style="color: var(--pink); font-weight: 700; font-size:12px; letter-spacing:1px; padding:10px 8px 6px;">TOP PERFORMING</td>
+                <td colspan="10" style="color: var(--pink); font-weight: 700; font-size:12px; letter-spacing:1px; padding:10px 8px 6px;">TOP PERFORMING</td>
               </tr>
               <tr>
                 <td style="color: var(--text); font-weight: 500;"><a href="https://www.instagram.com/p/DgXr7Isjyei/" target="_blank" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--pink);">Nov 30 Hiring Carousel</a></td>
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Carousel</span></td>
                 <td>2,656</td>
+                <td>7,002</td>
                 <td>5.08%</td>
                 <td>109</td>
                 <td>5</td>
@@ -1299,6 +1290,7 @@
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Carousel</span></td>
                 <td>974</td>
+                <td>3,096</td>
                 <td>6.67%</td>
                 <td>58</td>
                 <td>6</td>
@@ -1310,6 +1302,7 @@
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Carousel</span></td>
                 <td>1,038</td>
+                <td>2,491</td>
                 <td>5.59%</td>
                 <td>53</td>
                 <td>4</td>
@@ -1317,13 +1310,14 @@
                 <td>Nov 26</td>
               </tr>
               <tr style="border-bottom:2px solid var(--red);">
-                <td colspan="9" style="color: var(--red); font-weight: 700; font-size:12px; letter-spacing:1px; padding:16px 8px 6px;">LOWEST PERFORMING</td>
+                <td colspan="10" style="color: var(--red); font-weight: 700; font-size:12px; letter-spacing:1px; padding:16px 8px 6px;">LOWEST PERFORMING</td>
               </tr>
               <tr>
                 <td style="color: var(--text); font-weight: 500;"><a href="https://www.instagram.com/p/Df-d2tvl-xN/" target="_blank" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--text-dim);">Nov 20 Glute Day</a></td>
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Image</span></td>
                 <td>397</td>
+                <td>814</td>
                 <td>2.52%</td>
                 <td>9</td>
                 <td>0</td>
@@ -1335,6 +1329,7 @@
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Carousel</span></td>
                 <td>361</td>
+                <td>1,735</td>
                 <td>4.16%</td>
                 <td>14</td>
                 <td>1</td>
@@ -1346,6 +1341,7 @@
                 <td><span style="color:var(--instagram);">Instagram</span></td>
                 <td><span class="post-type-badge reel">Carousel</span></td>
                 <td>322</td>
+                <td>852</td>
                 <td>5.59%</td>
                 <td>18</td>
                 <td>0</td>
@@ -1359,16 +1355,16 @@
 
       <!-- NOVEMBER NOTES FROM US -->
       <div class="section-label" style="margin-top:20px;">Notes &amp; Recommendations &mdash; November 2026</div>
-      <div class="platforms-grid">
+      <div class="platforms-grid notes-4">
         <div class="platform-card">
           <div class="platform-header">
             <div class="platform-name">
               <div class="platform-dot" style="background: var(--green);"></div>
               <span>What Worked</span>
             </div>
-            <div class="platform-badge">TOP FORMAT: CAROUSELS</div>
+          <div class="platform-badge">TOP FORMAT: CAROUSELS</div>
           </div>
-          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Community-driven and opportunity-based content led the month: the hiring carousel (135 engagements, 5.08% rate), Kayla&rsquo;s &ldquo;Babe of the Month&rdquo; spotlight (65 engagements, 6.67% rate) and the Thanksgiving gratitude post (58 engagements, 5.59% rate) all topped the board. Carousels outperformed every other format (avg. rank score ~2,387 vs. 1,501 for single images), and Monday was the strongest posting day by a wide margin, likely because the month&rsquo;s only Reel and the hiring post both landed on Mondays. The throughline: personal stories, timely asks (hiring, holiday gratitude) and multi-slide formats consistently beat generic lifestyle content.</div>
+          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Community-driven and opportunity-based content led the month, the hiring carousel (135 engagements, 5.08% rate), Kayla's "Babe of the Month" spotlight (65 engagements, 6.67% rate), and the Thanksgiving gratitude post (58 engagements, 5.59% rate) all topped the board. Carousels as a format outperformed every other type (avg. rank score ~2,387 vs. 1,501 for single images), and Mondays were the strongest posting day by a wide margin, likely tied to the single Reel and hiring post landing that day. The throughline: personal stories (member spotlights), timely/relevant asks (hiring, holiday gratitude), and multi-slide formats consistently beat generic lifestyle content.</div>
         </div>
         <div class="platform-card">
           <div class="platform-header">
@@ -1377,22 +1373,25 @@
               <span>What Didn't Work</span>
             </div>
           </div>
-          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Posts without a strong community hook or call to action &mdash; &ldquo;Glute day,&rdquo; the Black Friday deal and &ldquo;Strength training&rdquo; &mdash; landed at the bottom, all under 400 reach. They leaned on generic motivational captions rather than tagging prompts, member stories or timely context. The Black Friday post reached just 361 accounts despite being a key promotional push.</div>
+          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Single-image posts without a strong community hook or CTA (the "Glute day" post, Black Friday deal, "Strength training" post) landed at the bottom of the pack, all under 3% engagement rate and under 500 reach. These leaned on generic motivational captions rather than tagging prompts, member stories, or timely context, and reach was noticeably lower across the board for this group, the Black Friday post reached just 361 accounts despite being a key promotional push.</div>
         </div>
         <div class="platform-card">
           <div class="platform-header">
             <div class="platform-name">
               <div class="platform-dot" style="background: var(--pink);"></div>
-              <span>Recommendations for December</span>
+              <span>Possible Improvements</span>
             </div>
           </div>
-          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">
-            <strong style="color:var(--text);">1.</strong> Shift single-image slots toward carousels or short-form video; both beat static images on reach and engagement this month.<br>
-            <strong style="color:var(--text);">2.</strong> Add explicit community prompts (&ldquo;tag your gym bestie,&rdquo; &ldquo;drop a &#x1F493;&rdquo;) to promotional posts like Black Friday.<br>
-            <strong style="color:var(--text);">3.</strong> Test more Reels. The only one posted (First Class Free) reached 2,341 accounts with 42 engagements, but it&rsquo;s a sample of one.<br>
-            <strong style="color:var(--text);">4.</strong> Keep leaning into &ldquo;who&rsquo;s part of our family&rdquo; content &mdash; member stories, staff news and community moments &mdash; over &ldquo;come buy this&rdquo; posts. That fits the brand&rsquo;s sisterhood positioning.<br>
-            <strong style="color:var(--text);">5.</strong> 5,258 total followers, with +58 new this month.
+          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">Shift more of the single-image slots toward carousels or short-form video, since both outperform static images on reach and engagement this month. Add explicit community CTAs ("tag your gym bestie," "drop a 💓") to promotional posts like Black Friday, since the account's best performers all had an interactive or personal hook. Worth testing more Reels too, the only one posted (First Class Free) pulled strong reach (2,341) and engagement (42) relative to its post count, but it's a sample of one, so it's a directional signal rather than proof.</div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-header">
+            <div class="platform-name">
+              <div class="platform-dot" style="background: var(--blue);"></div>
+              <span>Audience Insights</span>
+            </div>
           </div>
+          <div style="padding:4px 0;font-size:13px;color:var(--text-mid);line-height:1.6;">The Babez audience responds most to human-centered content: real member stories, staff/hiring news, and seasonal community moments outperform polished promotional pushes. They're engaging in a way that signals investment in the community itself, not just class openings or product drops, which tracks with the brand's "sisterhood" positioning. The Black Friday underperformance combined with the Hiring post's dominance tells me this audience responds to "who's part of our family" content more than "come buy this" content.</div>
         </div>
       </div>
 
@@ -2426,10 +2425,20 @@
     document.getElementById('content-' + month).style.display = 'block';
   }
 
+  // === POST TABLE LABELS (used by the phone layout) ===
+  document.querySelectorAll('.content-month-section table').forEach(function(table) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function(th) { return th.textContent.trim(); });
+    table.querySelectorAll('tbody tr').forEach(function(tr) {
+      Array.prototype.forEach.call(tr.children, function(td, i) {
+        if (i > 0 && !td.hasAttribute('colspan') && heads[i]) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  });
+
   // === TAB SWITCHING ===
   function switchTab(tab, btn) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    btn.parentElement.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
     btn.classList.add('active');
     initCharts(tab);
@@ -2486,8 +2495,8 @@
       charts['platformSplitChart'] = new Chart(ctx2, {
         type: 'doughnut',
         data: {
-          labels: ['Instagram', 'TikTok', 'Facebook'],
-          datasets: [{ data: [1, 1, 1], backgroundColor: [igColor, tiktokColor, fbColor], borderWidth: 0, spacing: 4 }]
+          labels: ['Instagram', 'TikTok'],
+          datasets: [{ data: [1, 1], backgroundColor: [igColor, tiktokColor], borderWidth: 0, spacing: 4 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: '74%',
@@ -2505,8 +2514,7 @@
           labels: monthLabels,
           datasets: [
             { label: 'Instagram', data: [6.01, 7.54, 8.02, 4.58, 22.92, 24.32, 2.76, 29.40, 4.10, 5.51, 4.35, 0], backgroundColor: igColor + '99', borderRadius: 8, barPercentage: 0.6 },
-            { label: 'TikTok', data: placeholderData, backgroundColor: tiktokColor + '99', borderRadius: 8, barPercentage: 0.6 },
-            { label: 'Facebook', data: placeholderData, backgroundColor: fbColor + '99', borderRadius: 8, barPercentage: 0.6 }
+            { label: 'TikTok', data: placeholderData, backgroundColor: tiktokColor + '99', borderRadius: 8, barPercentage: 0.6 }
           ]
         },
         options: {
